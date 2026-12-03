@@ -1,0 +1,60 @@
+<div class="container py-4">
+
+  <!-- 1- Interpolation : {{ variable }} -->
+  <h1 class="mb-4">{{ title }}</h1>
+
+  <!-- 4- Two-way binding : [(ngModel)] -->
+  <form class="mb-3">
+    <input type="text" name="title" class="form-control"
+           placeholder="search by title" [(ngModel)]="searchTitle">
+  </form>
+  <p class="text-secondary">Recherche : {{ searchTitle }}</p>
+
+  <table class="table table-striped align-middle">
+    <thead>
+    <tr>
+      <th>id</th>
+      <th>title</th>
+      <th>date</th>
+      <th>address</th>
+      <th>Available places</th>
+      <th>Organisée par</th>
+      <th>Participate</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (conference of listConferences; track conference.id) {
+        @if (!searchTitle || conference.title.toLowerCase().includes(searchTitle.toLowerCase())) {
+          <tr>
+            <td>{{ conference.id }}</td>
+            <td>{{ conference.title | uppercase }}</td>
+            <td>{{ conference.date }}</td>
+            <td>{{ conference.address }}</td>
+            <td>{{ conference.nbr_Max - conference.nbr_Participation }}</td>
+            <td>
+              @for (org of conference.organizers; track org.id) {
+                <span class="badge text-bg-light border me-1">{{ org.name }}</span>
+              } @empty {
+                <span class="text-secondary fst-italic">Aucun organisateur</span>
+              }
+            </td>
+            <td>
+              <!-- 2- Property binding : [property]="expression" -->
+              <!-- 3- Event binding : (event)="action()" -->
+              <button class="btn btn-sm btn-success"
+                      [hidden]="!(conference.nbr_Max - conference.nbr_Participation > 0)"
+                      (click)="participate(conference)">
+                participate
+              </button>
+              @if (conference.nbr_Max - conference.nbr_Participation == 0) {
+                <span class="badge bg-danger">Complet</span>
+              }
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+
+  <app-organizer-list />
+</div>
