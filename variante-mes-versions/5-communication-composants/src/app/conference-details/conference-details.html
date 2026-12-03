@@ -1,0 +1,17 @@
+<section class="details" id="conference">
+  <div class="icon">🎤</div>
+  <div>
+    <h2>Détail de la conférence</h2>
+    @if (conference(); as c) {
+      <p class="badge">Conférence sélectionnée depuis la liste.</p>
+      <p><strong>Titre :</strong> {{ c.title }}</p>
+      <p><strong>Description :</strong> {{ c.description }}</p>
+      <p><strong>Lieu :</strong> {{ c.place }}</p>
+      <p><strong>Date :</strong> {{ c.date }}</p>
+      <p><strong>Places disponibles :</strong> {{ c.maxParticipants - c.nbParticipants }}</p>
+      <button class="btn" (click)="registered.emit(c)">S'inscrire</button>
+    } @else {
+      <p class="placeholder">Aucune conférence sélectionnée.</p>
+    }
+  </div>
+</section>
